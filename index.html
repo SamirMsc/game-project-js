@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rail Rush Dispatcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-grid"></div>
+  <main id="app">
+    <section id="menu" class="screen active">
+      <div class="hero-card">
+        <div class="badge">Arkadna igra</div>
+        <h1>Rail Rush<br><span>Dispatcher</span></h1>
+        <p>Pravočasno preklapljaj kretnice, usmerjaj barvne vlake do pravih terminalov in se izogibaj trkom v sodobnem železniškem omrežju.</p>
+        <div class="actions">
+          <button id="startBtn" class="btn primary">Začni igro</button>
+          <button id="howBtn" class="btn ghost">Kako se igra?</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="screen">
+      <div class="panel how-panel">
+        <div class="badge">Hitri vodič</div>
+        <h2>Kako se igra?</h2>
+        <div class="tutorial-grid">
+          <div><strong>1</strong><p>Klikni na veliko rumeno kretnico, da spremeniš smer.</p></div>
+          <div><strong>2</strong><p>Barva vlaka se mora ujemati z barvo terminala.</p></div>
+          <div><strong>3</strong><p>Vlaka ni mogoče ustaviti. Odločati se moraš vnaprej.</p></div>
+          <div><strong>4</strong><p>Trk, napačen terminal in zamuda zmanjšajo število točk.</p></div>
+        </div>
+        <div class="actions">
+          <button id="backBtn" class="btn ghost">Nazaj</button>
+          <button id="startFromHowBtn" class="btn primary">Igraj</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <div>
+            <small>Stopnja 01</small>
+            <strong id="cityName">London</strong>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <small>Čas</small>
+          <strong id="timeLeft">120</strong>
+        </div>
+
+        <div class="hud-card">
+          <small>Točke</small>
+          <strong id="score">0</strong>
+        </div>
+
+        <div class="hud-card">
+          <small>Kombinacija</small>
+          <strong id="combo">x1</strong>
+        </div>
+
+        <div class="hud-card">
+          <small>Vlaki</small>
+          <strong id="trainsLeft">0</strong>
+        </div>
+      </header>
+
+      <div class="play-shell">
+        <canvas id="gameCanvas" width="1180" height="690"></canvas>
+
+        <aside class="side-panel">
+          <h3>Upravljanje</h3>
+          <p><b>Rumena vozlišča</b> so kretnice. S klikom spremeniš aktivno smer.</p>
+          <p><b>Osvetljena proga</b> prikazuje, kam bo vlak zavil.</p>
+
+          <div class="legend">
+            <span class="train red"></span> Rdeči terminal
+          </div>
+
+          <div class="legend">
+            <span class="train blue"></span> Modri terminal
+          </div>
+
+          <div class="legend">
+            <span class="train green"></span> Zeleni terminal
+          </div>
+
+          <div class="mini-actions">
+            <button id="restartBtn" class="btn ghost small">Ponovni začetek</button>
+            <button id="menuBtn" class="btn ghost small">Meni</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="panel result-panel">
+        <div class="badge" id="resultLabel">Stopnja končana</div>
+        <h2 id="resultTitle">Uspeh</h2>
+
+        <div class="result-stats">
+          <div>
+            <small>Točke</small>
+            <strong id="finalScore">0</strong>
+          </div>
+
+          <div>
+            <small>Napake</small>
+            <strong id="finalMistakes">0</strong>
+          </div>
+
+          <div>
+            <small>Medalja</small>
+            <strong id="finalMedal">Bronasta</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="againBtn" class="btn primary">Igraj znova</button>
+          <button id="resultMenuBtn" class="btn ghost">Meni</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
